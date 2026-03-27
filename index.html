@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Clock Switcher</title>
+<style>
+    body {
+        display: flex;
+        flex-direction: column; 
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background-color: #f0f0f0;
+        font-family: 'Courier New', monospace;
+    }
+
+/* ..........Digital Clock .......... */
+        #clock {
+        font-size: 5rem;
+        color: #0f0;
+         background: #222;
+        padding: 20px;
+        border-radius: 10px;
+    }
+
+ /*....... Analogue Clock ........... */
+     #clock-face {
+        width: 300px;
+        height: 300px;
+            border: 10px solid black;
+        border-radius: 50%;
+        position: relative;
+        background: aqua;
+    }
+
+    .hand {
+        position: absolute;
+         bottom: 50%;
+        left: 50%;
+         background: black;
+         transform-origin: bottom;
+         border-radius: 5px;
+     }
+     #hour { width: 6px; height: 70px; margin-left: -3px; }
+     #minute { width: 4px; height: 100px; margin-left: -2px; }
+     #second { width: 2px; height: 120px; margin-left: -1px; background: red; }
+
+     
+     button {
+         margin-bottom: 30px;
+         padding: 10px 20px;
+         font-size: 1rem;
+         cursor: pointer;
+         border-radius: 5px;
+         border: 1px solid #333;
+     }
+
+     
+     .hidden {
+         display: none !important;
+     }
+</style>
+</head>
+<body>
+
+    <button onclick="toggleClocks()">Switch </button>
+
+    <!--.......... Digital Clock ..............-->
+    <div id="clock">00:00:00</div>
+
+    <!-- .............Analogue Clock..................... -->
+    <div id="clock-face" class="hidden">
+        <div id="hour" class="hand"></div>
+        <div id="minute" class="hand"></div>
+        <div id="second" class="hand"></div>
+    </div>
+
+    <script>
+        // .........TOGGLE LOGIC ................
+        function toggleClocks() {
+            let digital = document.getElementById('clock');
+            let analogue = document.getElementById('clock-face');
+
+            
+            digital.classList.toggle('hidden');
+            analogue.classList.toggle('hidden');
+        }
+
+        //......... DIGITAL LOGIC.....................
+        function updateDigital() {
+            let a = new Date();
+            document.getElementById('clock').textContent = a.toLocaleTimeString();
+        }
+
+        // .............. ANALOGUE LOGIC...................
+        function updateAnalog() {
+            let b = new Date();
+            let seconds = b.getSeconds();
+            let minutes = b.getMinutes();
+            let hours = b.getHours();
+
+            let secDeg = seconds * 6; 
+            let minDeg = (minutes * 6) + (seconds * 0.1); 
+            let hourDeg = (hours * 30) + (minutes * 0.5); 
+
+            document.getElementById('second').style.transform = `rotate(${secDeg}deg)`;
+            document.getElementById('minute').style.transform = `rotate(${minDeg}deg)`;
+            document.getElementById('hour').style.transform = `rotate(${hourDeg}deg)`;
+        }
+
+        
+        setInterval(() => {
+            updateDigital();
+            updateAnalog();
+        }, 1000);
+
+        
+        updateDigital();
+        updateAnalog();
+    </script>
+</body>
+</html>
